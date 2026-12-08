@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A(x)\\in\\mathbb{Q}[[x]]$ be the unique formal power series satisfying",
+      "id": "normalized-rational-series",
+      "lean_fragment": "∃ A : PowerSeries ℚ, hannaA232696IsSolution A ∧\n    (∀ B : PowerSeries ℚ, hannaA232696IsSolution B → B = A)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A'(x)=A\\!\\left(\\frac{x}{A'(x)}\\right),\\qquad A(0)=1.",
+      "id": "formal-derivative-equation",
+      "lean_fragment": "constantCoeff A = 1 ∧\n    derivative (R := ℚ) A = A.subst (X * (derivative (R := ℚ) A)⁻¹)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n)=n!\\,[x^n]A(x).",
+      "id": "signed-exponential-coefficients",
+      "lean_fragment": "∃ a : ℕ → ℤ,\n      (∀ n : ℕ, (n.factorial : ℚ) * coeff n A = (a n : ℚ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "4\\mid a(n)\\qquad\\text{for every }n\\ge 10.",
+      "id": "modulo-four-tail",
+      "lean_fragment": "(∀ n : ℕ, 10 ≤ n → (4 : ℤ) ∣ a n)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0d4c0481be32a272a584649a0307d24633e9c671",
+  "reading": {
+    "en": {
+      "contribution": "The conjecture is the uniform modulo four divisibility assertion starting at index ten, with the sequence specified by its unique normalized rational formal series.",
+      "credit": "Paul D. Hanna posed the conjecture in 2013. TrureTuring's later certified result at 319003fd4fb142c40fd66dcc33ac1295944461b1 proves all-index integrality and the modulo 4 tail for every normalized solution. The Lean adapter proves existence and uniqueness of the normalized rational series by coefficientwise contraction.",
+      "motivation": "Hanna observed a tail of zero residues modulo four in the integer exponential coefficients of the implicit derivative-substitution series.",
+      "statement": "Let $A(x)\\in\\mathbb{Q}[[x]]$ be the unique formal power series satisfying\n\n$$A'(x)=A\\!\\left(\\frac{x}{A'(x)}\\right),\\qquad A(0)=1.$$\n\nThe terms of OEIS A232696 are the signed integer exponential coefficients\n\n$$a(n)=n!\\,[x^n]A(x).$$\n\nHanna conjectured that\n\n$$4\\mid a(n)\\qquad\\text{for every }n\\ge 10.$$",
+      "title": "Hanna’s modulo 4 conjecture for OEIS A232696"
+    },
+    "zh": {
+      "contribution": "本题针对唯一正规化的有理形式幂级数，断言其阶乘归一化的带符号整数系数从下标 10 起恒被 4 整除。",
+      "credit": "Paul D. Hanna 于 2013 年在 OEIS A232696 提出该猜想。TrureTuring 固定版本的 HannaA232696Congruences.result 证明所有下标的整性及所录模 4 同余。题库证明以逐系数压缩补足正规化形式幂级数的存在性和唯一性。",
+      "motivation": "Hanna 列出的数值显示，由隐式导数代入方程确定的整数指数生成函数系数从第 10 项起可被 4 整除。",
+      "statement": "令 $A(x)\\in\\mathbb{Q}[[x]]$ 为满足下列方程的唯一形式幂级数\n\n$$A'(x)=A\\!\\left(\\frac{x}{A'(x)}\\right),\\qquad A(0)=1.$$\n\nOEIS A232696 的各项是其带符号的整数指数生成函数系数\n\n$$a(n)=n!\\,[x^n]A(x).$$\n\nHanna 猜想下式成立\n\n$$4\\mid a(n)\\qquad(n\\ge 10).$$",
+      "title": "Hanna 关于 OEIS A232696 的模 4 猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-093036-245E-HannaA232696ModFour",
+  "review_scope": {
+    "boundary_cases": "The index starts at zero. The source lists a(9)=1315706, with residue 2 modulo 4, and a(10)=-3543736, with residue 0. The inequality includes index 10 and divisibility is in the signed integer ring.",
+    "correspondence": {
+      "conclusion": "Every term at index ten or later is divisible by four, which is precisely the second COMMENTS conjecture.",
+      "correspondence": "The frozen prose and Lean use the same equation and sign convention. The natural quantifier, integer cast, divisor and inclusive threshold are explicit in the Lean target.",
+      "definitions": "Mathlib formal power series over the rationals supply constantCoeff, derivative, inverse, subst and coeff. The inner series has zero constant coefficient because it is X times the inverse. Factorial scaling and the integer-to-rational cast bind the coefficient sequence to A.",
+      "hypotheses": "The source fixes A(0)=1 in the displayed formal derivative-substitution equation. Its signed sequence uses the zero-based natural indices of the exponential generating function.",
+      "reviewer": "site-review-yBg5ozW4NureyOuGXHGS_v3QiItTaTSDiN3n48giBDQ",
+      "scope": "The source explicitly states the modulus 4 tail as a separate line. The modulus 2 and modulus 8 tails have their own cutoffs. The general power-of-two statement used in EXAMPLE quantifies over all exponents greater than one and specializes to this conclusion at exponent two.",
+      "source_statement": "Paul D. Hanna, OEIS A232696 revision #11 (3 December 2013), NAME, second congruence under COMMENTS/CONJECTURES, displayed EGF, signed terms, and offset 0. The revision history attributes the first occurrence to Hanna's revision #2 on 28 November 2013."
+    },
+    "dependencies": "Mathlib formal power series over the rationals supply constantCoeff, derivative, inverse, subst and coeff. The inner series has zero constant coefficient because it is X times the inverse. Factorial scaling and the integer-to-rational cast bind the coefficient sequence to A.",
+    "domains": "The power series and its ordinary coefficients are over the rationals. The indices are natural numbers, and the factorial-normalized terms and integer divisor belong to the integers.",
+    "nonvacuity": "For derivatives with constant coefficient one the normalized primitive and substitution yield a map that gains one coefficient of agreement. Its unique fixed point yields the unique A with A(0)=1 and the required derivative equation.",
+    "preparer": "site-publication-0d4c0481be32a272a584649a0307d24633e9c671",
+    "reviewer": "site-review-yBg5ozW4NureyOuGXHGS_v3QiItTaTSDiN3n48giBDQ",
+    "source_sha256": "62efe6c2b244b7473238ba0bf3b9eed21b5283424daad3831330d4ac7d68920e",
+    "target_digest": "7a19c1457968ad64d3bc978ef1cdda98e6bb3c2c589df0f8f35ab52946b19c38"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "COMMENTS, second congruence under CONJECTURES, “a(n) == 0 (mod 2^2) for n>=10.” The NAME gives the defining equation.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna proposed the congruence in the 2013 OEIS entry. TrureTuring proved the all-index integrality and the modulo 4 conclusion for every normalized solution in HannaA232696Congruences.result at 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+    "revision": "0d4c0481be32a272a584649a0307d24633e9c671",
+    "sha256": "62efe6c2b244b7473238ba0bf3b9eed21b5283424daad3831330d4ac7d68920e"
+  },
+  "source_digest": "62efe6c2b244b7473238ba0bf3b9eed21b5283424daad3831330d4ac7d68920e",
+  "sources": {
+    "README.md": {
+      "sha256": "62efe6c2b244b7473238ba0bf3b9eed21b5283424daad3831330d4ac7d68920e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.PowerSeries.Derivative\nimport Mathlib.RingTheory.PowerSeries.Inverse\n\nopen PowerSeries\n\n/-- The normalized rational formal-series equation in OEIS A232696. -/\ndef hannaA232696IsSolution (A : PowerSeries ℚ) : Prop :=\n  constantCoeff A = 1 ∧\n    derivative (R := ℚ) A = A.subst (X * (derivative (R := ℚ) A)⁻¹)\n\n/-- The modulo 4 conjecture for the integer exponential coefficients of A232696. -/\ndef wishpool_target_prop : Prop :=\n  ∃ A : PowerSeries ℚ, hannaA232696IsSolution A ∧\n    (∀ B : PowerSeries ℚ, hannaA232696IsSolution B → B = A) ∧\n    ∃ a : ℕ → ℤ,\n      (∀ n : ℕ, (n.factorial : ℚ) * coeff n A = (a n : ℚ)) ∧\n      (∀ n : ℕ, 10 ≤ n → (4 : ℤ) ∣ a n)\n",
+    "state": "preparing",
+    "target_digest": "7a19c1457968ad64d3bc978ef1cdda98e6bb3c2c589df0f8f35ab52946b19c38"
+  },
+  "target_id": "proposition"
+}

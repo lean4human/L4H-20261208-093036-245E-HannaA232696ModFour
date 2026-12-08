@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The index starts at zero. The source lists a(9)=1315706, with residue 2 modulo 4, and a(10)=-3543736, with residue 0. The inequality includes index 10 and divisibility is in the signed integer ring.",
+      "clause": "normalized-rational-series",
+      "conclusion": "The unique series determines the coefficient sequence on which the divisibility statement is evaluated.",
+      "definitions": "PowerSeries ℚ is the formal ring of power series in one variable over the rational field. Equality is coefficientwise.",
+      "dependencies": "Mathlib formal power series over the rationals supply constantCoeff, derivative, inverse, subst and coeff. The inner series has zero constant coefficient because it is X times the inverse. Factorial scaling and the integer-to-rational cast bind the coefficient sequence to A.",
+      "hypotheses": "Only the normalized derivative equation specifies A. Uniqueness is internal to the predicate on rational formal series.",
+      "nonvacuity": "For derivatives with constant coefficient one the normalized primitive and substitution yield a map that gains one coefficient of agreement. Its unique fixed point yields the unique A with A(0)=1 and the required derivative equation.",
+      "quantifiers": "One normalized rational formal series exists, and every rational formal series satisfying the same equation and normalization equals it.",
+      "scope_and_credit": "The source explicitly states the modulus 4 tail as a separate line. The modulus 2 and modulus 8 tails have their own cutoffs. The general power-of-two statement used in EXAMPLE quantifies over all exponents greater than one and specializes to this conclusion at exponent two. Paul D. Hanna posed the conjecture in 2013. TrureTuring's later certified result at 319003fd4fb142c40fd66dcc33ac1295944461b1 proves all-index integrality and the modulo 4 tail for every normalized solution. The Lean adapter proves existence and uniqueness of the normalized rational series by coefficientwise contraction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The index starts at zero. The source lists a(9)=1315706, with residue 2 modulo 4, and a(10)=-3543736, with residue 0. The inequality includes index 10 and divisibility is in the signed integer ring.",
+      "clause": "formal-derivative-equation",
+      "conclusion": "The substitution equation and normalization agree with the OEIS NAME and select the same formal solution branch.",
+      "definitions": "The formal derivative is derivative over the rationals and the substitution argument is the indeterminate X multiplied by the formal inverse of that derivative.",
+      "dependencies": "Mathlib formal power series over the rationals supply constantCoeff, derivative, inverse, subst and coeff. The inner series has zero constant coefficient because it is X times the inverse. Factorial scaling and the integer-to-rational cast bind the coefficient sequence to A.",
+      "hypotheses": "The constant of A is one. The constant coefficient of the inner series is zero, forcing the derivative constant to equal the constant of A and making the derivative a unit.",
+      "nonvacuity": "For derivatives with constant coefficient one the normalized primitive and substitution yield a map that gains one coefficient of agreement. Its unique fixed point yields the unique A with A(0)=1 and the required derivative equation.",
+      "quantifiers": "The predicate specifies the normalized equation for each series A and is used for existence and uniqueness.",
+      "scope_and_credit": "The source explicitly states the modulus 4 tail as a separate line. The modulus 2 and modulus 8 tails have their own cutoffs. The general power-of-two statement used in EXAMPLE quantifies over all exponents greater than one and specializes to this conclusion at exponent two. Paul D. Hanna posed the conjecture in 2013. TrureTuring's later certified result at 319003fd4fb142c40fd66dcc33ac1295944461b1 proves all-index integrality and the modulo 4 tail for every normalized solution. The Lean adapter proves existence and uniqueness of the normalized rational series by coefficientwise contraction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The index starts at zero. The source lists a(9)=1315706, with residue 2 modulo 4, and a(10)=-3543736, with residue 0. The inequality includes index 10 and divisibility is in the signed integer ring.",
+      "clause": "signed-exponential-coefficients",
+      "conclusion": "The existential integer sequence and all-index equality establish integrality of the factorial-normalized coefficients.",
+      "definitions": "The ordinary coefficient coeff n A is multiplied by the natural factorial cast into the rationals. The resulting rational is identified with the cast of the signed integer a n.",
+      "dependencies": "Mathlib formal power series over the rationals supply constantCoeff, derivative, inverse, subst and coeff. The inner series has zero constant coefficient because it is X times the inverse. Factorial scaling and the integer-to-rational cast bind the coefficient sequence to A.",
+      "hypotheses": "The sequence comes from the same normalized A, with no sign condition or integrality assumption on its ordinary coefficients.",
+      "nonvacuity": "For derivatives with constant coefficient one the normalized primitive and substitution yield a map that gains one coefficient of agreement. Its unique fixed point yields the unique A with A(0)=1 and the required derivative equation.",
+      "quantifiers": "One integer-valued sequence is fixed for every natural index, including zero and all indices below the stated divisibility threshold.",
+      "scope_and_credit": "The source explicitly states the modulus 4 tail as a separate line. The modulus 2 and modulus 8 tails have their own cutoffs. The general power-of-two statement used in EXAMPLE quantifies over all exponents greater than one and specializes to this conclusion at exponent two. Paul D. Hanna posed the conjecture in 2013. TrureTuring's later certified result at 319003fd4fb142c40fd66dcc33ac1295944461b1 proves all-index integrality and the modulo 4 tail for every normalized solution. The Lean adapter proves existence and uniqueness of the normalized rational series by coefficientwise contraction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The index starts at zero. The source lists a(9)=1315706, with residue 2 modulo 4, and a(10)=-3543736, with residue 0. The inequality includes index 10 and divisibility is in the signed integer ring.",
+      "clause": "modulo-four-tail",
+      "conclusion": "Every term at index ten or later is divisible by four, which is precisely the second COMMENTS conjecture.",
+      "definitions": "The integer divisor is four, which is two squared, and divides the same signed integer sequence as in the preceding equality.",
+      "dependencies": "Mathlib formal power series over the rationals supply constantCoeff, derivative, inverse, subst and coeff. The inner series has zero constant coefficient because it is X times the inverse. Factorial scaling and the integer-to-rational cast bind the coefficient sequence to A.",
+      "hypotheses": "The bound ten is inclusive. Values below ten remain covered by the definition of a but are outside this implication.",
+      "nonvacuity": "For derivatives with constant coefficient one the normalized primitive and substitution yield a map that gains one coefficient of agreement. Its unique fixed point yields the unique A with A(0)=1 and the required derivative equation.",
+      "quantifiers": "For every natural index n, the divisibility implication applies whenever n is at least ten.",
+      "scope_and_credit": "The source explicitly states the modulus 4 tail as a separate line. The modulus 2 and modulus 8 tails have their own cutoffs. The general power-of-two statement used in EXAMPLE quantifies over all exponents greater than one and specializes to this conclusion at exponent two. Paul D. Hanna posed the conjecture in 2013. TrureTuring's later certified result at 319003fd4fb142c40fd66dcc33ac1295944461b1 proves all-index integrality and the modulo 4 tail for every normalized solution. The Lean adapter proves existence and uniqueness of the normalized rational series by coefficientwise contraction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c70fc38480a14fab89101fdc1daec33ad3f144a0f4ff4104f489a6dfc8e1a6a8",
+  "repository": "lean4human/L4H-20261208-093036-245E-HannaA232696ModFour",
+  "reviewer_operation": "site-review-yBg5ozW4NureyOuGXHGS_v3QiItTaTSDiN3n48giBDQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Paul D. Hanna, OEIS A232696 revision #11 (3 December 2013), NAME, second congruence under COMMENTS/CONJECTURES, displayed EGF, signed terms, and offset 0. The revision history attributes the first occurrence to Hanna's revision #2 on 28 November 2013. The quoted COMMENTS sentence is a(n) == 0 (mod 2^2) for n>=10. The source's EGF notation and displayed examples give factorial normalization, and its sign keyword and offset identify signed integers with index zero. The frozen text and Lean express that source conjecture at every index at least ten, with the normalized defining equation and a tied integer sequence at every index. The source explicitly states the modulus 4 tail as a separate line. The modulus 2 and modulus 8 tails have their own cutoffs. The general power-of-two statement used in EXAMPLE quantifies over all exponents greater than one and specializes to this conclusion at exponent two.",
+  "source_digest": "62efe6c2b244b7473238ba0bf3b9eed21b5283424daad3831330d4ac7d68920e",
+  "target_id": "proposition"
+}
