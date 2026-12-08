@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-093036-245E-HannaA232696ModFour",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A(x)\\in\\mathbb{Q}[[x]]$ be the unique formal power series satisfying\n\n$$A'(x)=A\\!\\left(\\frac{x}{A'(x)}\\right),\\qquad A(0)=1.$$\n\nThe terms of OEIS A232696 are the signed integer exponential coefficients\n\n$$a(n)=n!\\,[x^n]A(x).$$\n\nHanna conjectured that\n\n$$4\\mid a(n)\\qquad\\text{for every }n\\ge 10.$$",
+          "title": "Hanna’s modulo 4 conjecture for OEIS A232696",
+          "value": "The congruence gives an exact cutoff for divisibility by 4 in the sequence defined by formal substitution into its own derivative equation. The preceding term is $a(9)=1315706$, which leaves remainder 2 modulo 4."
+        },
+        "zh": {
+          "statement": "令 $A(x)\\in\\mathbb{Q}[[x]]$ 为满足下列方程的唯一形式幂级数\n\n$$A'(x)=A\\!\\left(\\frac{x}{A'(x)}\\right),\\qquad A(0)=1.$$\n\nOEIS A232696 的各项是其带符号的整数指数生成函数系数\n\n$$a(n)=n!\\,[x^n]A(x).$$\n\nHanna 猜想下式成立\n\n$$4\\mid a(n)\\qquad(n\\ge 10).$$",
+          "title": "Hanna 关于 OEIS A232696 的模 4 猜想",
+          "value": "该同余给出了由导数代入方程定义的数列从何处开始恒被 4 整除。紧邻的前一项 $a(9)=1315706$ 除以 4 余 2。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "COMMENTS, second congruence under CONJECTURES, “a(n) == 0 (mod 2^2) for n>=10.” The NAME gives the defining equation.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna proposed the congruence in the 2013 OEIS entry. TrureTuring proved the all-index integrality and the modulo 4 conclusion for every normalized solution in HannaA232696Congruences.result at 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+        "revision": "0d4c0481be32a272a584649a0307d24633e9c671",
+        "sha256": "62efe6c2b244b7473238ba0bf3b9eed21b5283424daad3831330d4ac7d68920e"
+      },
+      "state": "preparing",
+      "target_digest": "7a19c1457968ad64d3bc978ef1cdda98e6bb3c2c589df0f8f35ab52946b19c38"
+    }
+  }
 }
