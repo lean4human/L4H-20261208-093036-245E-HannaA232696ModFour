@@ -24,6 +24,30 @@
           "value": "该同余给出了由导数代入方程定义的数列从何处开始恒被 4 整除。紧邻的前一项 $a(9)=1315706$ 除以 4 余 2。"
         }
       },
+      "review": {
+        "boundary_cases": "The index starts at zero. The source lists a(9)=1315706, with residue 2 modulo 4, and a(10)=-3543736, with residue 0. The inequality includes index 10 and divisibility is in the signed integer ring.",
+        "correspondence": {
+          "conclusion": "Every term at index ten or later is divisible by four, which is precisely the second COMMENTS conjecture.",
+          "correspondence": "The frozen prose and Lean use the same equation and sign convention. The natural quantifier, integer cast, divisor and inclusive threshold are explicit in the Lean target.",
+          "definitions": "Mathlib formal power series over the rationals supply constantCoeff, derivative, inverse, subst and coeff. The inner series has zero constant coefficient because it is X times the inverse. Factorial scaling and the integer-to-rational cast bind the coefficient sequence to A.",
+          "hypotheses": "The source fixes A(0)=1 in the displayed formal derivative-substitution equation. Its signed sequence uses the zero-based natural indices of the exponential generating function.",
+          "reviewer": "site-review-yBg5ozW4NureyOuGXHGS_v3QiItTaTSDiN3n48giBDQ",
+          "scope": "The source explicitly states the modulus 4 tail as a separate line. The modulus 2 and modulus 8 tails have their own cutoffs. The general power-of-two statement used in EXAMPLE quantifies over all exponents greater than one and specializes to this conclusion at exponent two.",
+          "source_statement": "Paul D. Hanna, OEIS A232696 revision #11 (3 December 2013), NAME, second congruence under COMMENTS/CONJECTURES, displayed EGF, signed terms, and offset 0. The revision history attributes the first occurrence to Hanna's revision #2 on 28 November 2013."
+        },
+        "dependencies": "Mathlib formal power series over the rationals supply constantCoeff, derivative, inverse, subst and coeff. The inner series has zero constant coefficient because it is X times the inverse. Factorial scaling and the integer-to-rational cast bind the coefficient sequence to A.",
+        "domains": "The power series and its ordinary coefficients are over the rationals. The indices are natural numbers, and the factorial-normalized terms and integer divisor belong to the integers.",
+        "evidence": {
+          "audit_sha256": "799f1b2ac38cf47ac56ca0c1e233ebecfb22a3bcaa36da7c718a40fb3416c6f0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c70fc38480a14fab89101fdc1daec33ad3f144a0f4ff4104f489a6dfc8e1a6a8"
+        },
+        "nonvacuity": "For derivatives with constant coefficient one the normalized primitive and substitution yield a map that gains one coefficient of agreement. Its unique fixed point yields the unique A with A(0)=1 and the required derivative equation.",
+        "preparer": "site-publication-0d4c0481be32a272a584649a0307d24633e9c671",
+        "reviewer": "site-review-yBg5ozW4NureyOuGXHGS_v3QiItTaTSDiN3n48giBDQ",
+        "source_sha256": "62efe6c2b244b7473238ba0bf3b9eed21b5283424daad3831330d4ac7d68920e",
+        "target_digest": "7a19c1457968ad64d3bc978ef1cdda98e6bb3c2c589df0f8f35ab52946b19c38"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "0d4c0481be32a272a584649a0307d24633e9c671",
         "sha256": "62efe6c2b244b7473238ba0bf3b9eed21b5283424daad3831330d4ac7d68920e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7a19c1457968ad64d3bc978ef1cdda98e6bb3c2c589df0f8f35ab52946b19c38"
     }
   }
